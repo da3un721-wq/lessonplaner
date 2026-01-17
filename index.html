@@ -3,75 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tutoring Plan & Checklist</title>
+    <title>Tutoring Plan</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div id="app">
     <div id="view-calendar">
         <div class="header-top">
             <h2>Lesson / study</h2>
             <h1>PLAN</h1>
         </div>
-
         <div class="notice-board" id="notice-area">
             <div class="notice-label">
                 <span id="bell-icon">🔔</span> 공지사항 <span class="teacher-guide">(선생님 모드 클릭)</span>
             </div>
-            <div class="notice-content" id="notice-text">등록된 공지사항이 없습니다.</div>
+            <div class="notice-content" id="notice-text">로딩 중...</div>
         </div>
-
         <div class="month-selector" id="current-month-display">Jan</div>
-
         <div class="calendar-header">
             <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
         </div>
-        <div class="calendar-grid" id="calendar-grid">
-            </div>
-
+        <div class="calendar-grid" id="calendar-grid"></div>
         <div class="mode-toggle" id="mode-toggle">Teacher Mode: OFF</div>
     </div>
 
     <div id="view-daily" class="hidden">
         <div class="back-btn" id="back-btn">← Back to Calendar</div>
-        
         <div class="daily-header">
             <div class="date-title" id="daily-date-title">Jan. 00</div>
             <div class="d-day" id="d-day-display">D - 000</div>
         </div>
-
         <div id="subjects-container">
             <div class="subject-section">
                 <div class="subject-title">국어</div>
                 <ul class="task-list" id="list-korean"></ul>
                 <input type="text" class="add-task-input" placeholder="+ 항목 추가 (Enter)" id="input-korean">
             </div>
-
             <div class="subject-section">
                 <div class="subject-title">영어</div>
                 <ul class="task-list" id="list-english"></ul>
                 <input type="text" class="add-task-input" placeholder="+ 항목 추가 (Enter)" id="input-english">
             </div>
-
             <div class="subject-section">
                 <div class="subject-title">사회</div>
                 <ul class="task-list" id="list-social"></ul>
                 <input type="text" class="add-task-input" placeholder="+ 항목 추가 (Enter)" id="input-social">
             </div>
         </div>
-
         <div class="feedback-section">
             <div class="subject-title" style="font-size:16px;">Today's Feedback / Question</div>
-            <textarea class="feedback-input" id="feedback-text" placeholder="어려웠던 점이나 질문을 적어주세요."></textarea>
+            <textarea class="feedback-input" id="feedback-text" placeholder="내용을 입력하세요."></textarea>
         </div>
     </div>
-
-    <div id="month-picker-overlay" class="hidden">
-        </div>
+    
+    <div id="month-picker-overlay" class="hidden"></div>
 </div>
-
 <script src="script.js"></script>
 </body>
 </html>
